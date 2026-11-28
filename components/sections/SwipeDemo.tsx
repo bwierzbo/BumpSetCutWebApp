@@ -9,7 +9,17 @@ import {
   useTransform,
   type PanInfo,
 } from "framer-motion";
-import { ArrowLeft, ArrowRight, ArrowUp, Heart, RotateCcw, Star, Undo2, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Heart,
+  RotateCcw,
+  Smartphone,
+  Star,
+  Undo2,
+  X,
+} from "lucide-react";
 import Container from "@/components/ui/Container";
 import Phone from "@/components/device/Phone";
 import { cn } from "@/lib/utils";
@@ -35,10 +45,12 @@ const status: Record<Action, { label: string; className: string }> = {
 function RallyCard({
   clip,
   playing,
+  landscape,
   onDecide,
 }: {
   clip: Clip;
   playing: boolean;
+  landscape: boolean;
   onDecide: (action: Action) => void;
 }) {
   const x = useMotionValue(0);
@@ -91,7 +103,10 @@ function RallyCard({
         loop
         playsInline
         preload="metadata"
-        className="pointer-events-none w-full"
+        className={cn(
+          "pointer-events-none",
+          landscape ? "mx-auto h-full w-auto" : "w-full"
+        )}
       />
       <motion.span
         style={{ opacity: saveHint }}
@@ -119,6 +134,7 @@ export default function SwipeDemo() {
   const [decisions, setDecisions] = useState<Action[]>([]);
   const [lastAction, setLastAction] = useState<Action>("save");
   const [inView, setInView] = useState(false);
+  const [landscape, setLandscape] = useState(false);
   const section = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -144,14 +160,26 @@ export default function SwipeDemo() {
   const undo = () => setDecisions((prev) => prev.slice(0, -1));
 
   const round =
-    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/70 text-white transition-colors disabled:cursor-default disabled:opacity-30";
+    "flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/70 bg-black/40 text-white transition-colors disabled:cursor-default disabled:opacity-30";
 
   return (
     <section id="swipe" className="overflow-hidden bg-background py-20 md:py-28">
       <Container>
         <div className="grid items-center gap-12 md:grid-cols-[1fr_1.1fr] lg:gap-20">
-          <div ref={section} className="flex justify-center max-md:order-2">
-            <Phone className="w-[min(72vw,320px)]">
+          <div ref={section} className="flex flex-col items-center gap-5 max-md:order-2">
+            {/* The app plays rallies either way up; turning the phone fills the screen. */}
+            <motion.div
+              key={landscape ? "landscape" : "portrait"}
+              initial={
+                reduceMotion
+                  ? false
+                  : { rotate: landscape ? -90 : 90, scale: 0.6, opacity: 0 }
+              }
+              animate={{ rotate: 0, scale: 1, opacity: 1 }}
+              transition={{ type: "spring", stiffness: 220, damping: 24 }}
+              className={landscape ? "w-full max-w-[560px]" : "w-[min(72vw,320px)]"}
+            >
+            <Phone landscape={landscape}>
               <div className="absolute inset-0 bg-black">
                 {done ? (
                   <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center text-white">
@@ -175,6 +203,7 @@ export default function SwipeDemo() {
                       key={index}
                       clip={demoClips[index]}
                       playing={inView && !reduceMotion}
+                      landscape={landscape}
                       onDecide={decide}
                     />
                   </AnimatePresence>
@@ -184,13 +213,21 @@ export default function SwipeDemo() {
                 {!done && (
                   <>
                     <p
-                      className="timecode pointer-events-none absolute left-[6%] top-[5.5%] rounded-full border border-white/25 bg-black/50 px-3 py-1.5 text-sm text-white"
+                      className={cn(
+                        "timecode pointer-events-none absolute rounded-full border border-white/25 bg-black/50 px-3 py-1.5 text-sm text-white",
+                        landscape ? "left-[9%] top-[6%]" : "left-[6%] top-[5.5%]"
+                      )}
                       aria-live="polite"
                     >
                       <span className="sr-only">Rally </span>
                       {index + 1}/{demoClips.length}
                     </p>
-                    <div className="absolute inset-x-0 bottom-[7%] flex items-center justify-center gap-3">
+                    <div
+                      className={cn(
+                        "absolute inset-x-0 flex items-center justify-center gap-3",
+                        landscape ? "bottom-[5%]" : "bottom-[7%]"
+                      )}
+                    >
                       <button type="button" onClick={() => decide("remove")} aria-label="Remove rally" className={round}>
                         <X className="h-5 w-5" />
                       </button>
@@ -214,6 +251,19 @@ export default function SwipeDemo() {
                 )}
               </div>
             </Phone>
+            </motion.div>
+            <button
+              type="button"
+              onClick={() => setLandscape((v) => !v)}
+              aria-pressed={landscape}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-border bg-white px-5 text-sm font-semibold"
+            >
+              <Smartphone
+                className={cn("h-4 w-4 transition-transform duration-300", !landscape && "rotate-90")}
+                aria-hidden="true"
+              />
+              {landscape ? swipe.rotateToPortrait : swipe.rotateToLandscape}
+            </button>
           </div>
 
           <div>

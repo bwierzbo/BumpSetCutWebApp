@@ -56,7 +56,9 @@ export const swipe = {
     { key: "remove", label: "Left to remove" },
     { key: "favorite", label: "Up to favorite" },
   ],
-  note: "These are the five rallies BumpSetCut found in the game above, cut at the timestamps it chose.",
+  rotateToLandscape: "Turn it sideways",
+  rotateToPortrait: "Turn it upright",
+  note: "These are the five rallies BumpSetCut found in the game above, cut at the timestamps it chose. The app plays them upright or sideways.",
 };
 
 export const afterCut = {
@@ -85,6 +87,71 @@ export const afterCut = {
       body: "Save each rally as its own video, or stitch the ones you kept into a single cut.",
       image: "/app/export.jpg",
       alt: "The export options: individual videos or one combined video",
+    },
+  ],
+};
+
+// Every feature named here exists in the app's Social screens. The post and
+// profile shown are samples, laid out like the app's feed card and player card.
+export const community = {
+  headline: "Double or clean? Let the court vote.",
+  body: "Post a rally with a poll, tag the court you played on, and let other players settle the call.",
+  post: {
+    username: "sandsetter",
+    location: "Main Beach Courts",
+    caption: "Ref wasn't looking. You be the judge.",
+    clip: "/app/clip-3.mp4",
+    poster: "/app/clip-3.jpg",
+    poll: {
+      question: "Double or clean?",
+      options: [
+        { text: "Double", votes: 64 },
+        { text: "Clean", votes: 41 },
+      ],
+    },
+  },
+  profile: {
+    username: "sandsetter",
+    playTypes: ["Beach", "Grass"],
+    rows: [
+      { label: "Level", value: "AA" },
+      { label: "Height", value: "6'1\"" },
+      { label: "Hand", value: "Right" },
+      { label: "Position", value: "Setter" },
+    ],
+    instagram: "@sandsetter",
+  },
+  sampleNote: "Sample post and profile. Tap an answer to see how a poll works.",
+  highlights: [
+    {
+      title: "Polls on any post",
+      body: "Ask a question, give two to five answers, and viewers vote before they see the results.",
+    },
+    {
+      title: "Every post has a place",
+      body: "Tag the park or court you played at. Tap a court's tag in the feed to find more rallies from there.",
+    },
+    {
+      title: "A profile that says how you play",
+      body: "Beach, grass or indoor. Your level, height, hitting hand, position and Instagram. Keep it to followers if you prefer.",
+    },
+  ],
+  more: [
+    {
+      title: "Two feeds",
+      body: "For You shows rallies from across the community. Following shows the players you chose.",
+    },
+    {
+      title: "Likes and comments",
+      body: "React to a rally, or say what you actually think of that set.",
+    },
+    {
+      title: "Send a rally",
+      body: "Message another player directly and drop a rally into the conversation.",
+    },
+    {
+      title: "Report and block",
+      body: "Report a post or block a user from any profile. Reports are reviewed within 24 hours.",
     },
   ],
 };
@@ -382,8 +449,9 @@ export const faqItems = [
 ];
 
 export const navLinks = [
-  { label: "Features", href: "#features" },
   { label: "How It Works", href: "#how-it-works" },
+  { label: "Features", href: "#features" },
+  { label: "Community", href: "#community" },
   { label: "Pricing", href: "#pricing" },
   { label: "FAQ", href: "#faq" },
 ];
