@@ -128,10 +128,11 @@ export default function PrivacyPage() {
             </h3>
             <p className="text-foreground-muted leading-relaxed mb-4">
               <strong>
-                Footage sharing is on unless you turn it off.
+                Footage sharing is on unless you turn it off. In the European
+                Economic Area and the United Kingdom it is off until you say
+                yes.
               </strong>{" "}
-              The first-run tutorial tells you this and lets you turn it off
-              there. You can turn it off or back on at any time in Settings
+              The first-run tutorial tells you this and lets you choose there. You can turn it off or back on at any time in Settings
               &rarr; Improve Detection &rarr; Contribute Training Clips.
             </p>
             <p className="text-foreground-muted leading-relaxed mb-4">
@@ -554,10 +555,11 @@ export default function PrivacyPage() {
                 contract performance, and legitimate interests
               </li>
               <li>
-                <strong>Footage Shared for Training:</strong> We rely on our
-                legitimate interest in making rally detection better. You can
-                object at any time by turning sharing off, and you can ask us
-                to delete what was sent (section 1.4).
+                <strong>Footage Shared for Training:</strong> In the EEA and
+                the United Kingdom the App asks first, and nothing is shared
+                unless you say yes. You can withdraw that at any time by
+                turning sharing off, and you can ask us to delete what was
+                sent (section 1.4).
               </li>
               <li>
                 <strong>Data Portability:</strong> Export your data in a

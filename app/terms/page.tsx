@@ -242,6 +242,9 @@ export default function TermsPage() {
             </ul>
             <p className="text-foreground-muted leading-relaxed mb-6">
               This license ends when you delete Your Content or your account.
+              Deleting your account removes your content from our servers,
+              including any clips shared for training; clips already added to
+              a training set are removed if you ask (privacy@bumpsetcut.com).
             </p>
 
             <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
