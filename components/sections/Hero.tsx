@@ -51,9 +51,9 @@ export default function Hero() {
       />
       <div className="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/80 to-ink" />
 
-      <Container className="relative pt-28 md:pt-36">
-        <div className="grid items-end gap-10 md:grid-cols-[1.7fr_1fr] md:gap-8">
-          <div className="pb-4 md:pb-28">
+      <Container className="relative pb-16 pt-28 md:pb-24 md:pt-36">
+        <div className="grid items-center gap-12 md:grid-cols-[1.7fr_1fr] md:gap-8">
+          <div>
             <h1 className="display text-[clamp(3.1rem,6.1vw,5.9rem)]">
               {hero.headline.map((line) => (
                 <span key={line} className="block overflow-hidden pb-[0.08em]">
@@ -89,10 +89,10 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* The phone runs a real screen recording and is cropped by the fold */}
+          {/* The phone runs a real screen recording of the app */}
           <div data-phone className="flex justify-center md:justify-end">
             <Phone
-              className="-mb-[38%] w-[min(72vw,330px)] md:-mb-[10%] md:w-[330px]"
+              className="h-[min(72svh,640px)]"
               label={hero.videoLabel}
             >
               <video

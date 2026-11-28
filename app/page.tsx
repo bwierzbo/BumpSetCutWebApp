@@ -3,6 +3,7 @@ import Hero from "@/components/sections/Hero";
 import Story from "@/components/sections/Story";
 import SwipeDemo from "@/components/sections/SwipeDemo";
 import Features from "@/components/sections/Features";
+import Community from "@/components/sections/Community";
 import Pricing from "@/components/sections/Pricing";
 import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
@@ -18,6 +19,7 @@ export default function Home() {
       <Story />
       <SwipeDemo />
       <Features />
+      <Community />
       <Pricing />
       <FAQ />
       <CTA />
