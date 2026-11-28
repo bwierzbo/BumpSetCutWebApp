@@ -19,7 +19,7 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: October 4, 2026
+              Last Updated: November 28, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-8">
               Please read these Terms of Service (&quot;Terms&quot;) carefully
@@ -235,7 +235,9 @@ export default function TermsPage() {
                 Enable social features (sharing, comments, likes)
               </li>
               <li>
-                Improve rally detection algorithms (anonymized)
+                Improve rally detection, including training our detection
+                models on the clips shared with us (see the Privacy Policy,
+                section 1.4)
               </li>
             </ul>
             <p className="text-foreground-muted leading-relaxed mb-6">

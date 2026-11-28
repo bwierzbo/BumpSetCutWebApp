@@ -235,7 +235,7 @@ export const faqItems = [
   {
     question: "Where are my videos stored?",
     answer:
-      "All videos are stored locally on your device. Processed rallies can be exported to your camera roll. If you share highlights to the community, they're hosted securely on Supabase cloud storage.",
+      "Your videos are stored on your device. Processed rallies can be exported to your camera roll. If you share highlights to the community, they're hosted securely on Supabase cloud storage. Unless you turn footage sharing off, short clips of the rallies the app finds are also sent to us over Wi-Fi to improve detection.",
     category: "Technical",
   },
   {
@@ -271,7 +271,7 @@ export const faqItems = [
   {
     question: "Who can see my videos?",
     answer:
-      "Videos you process stay private on your device unless you choose to share highlights to the community feed. You control what gets shared.",
+      "Other users only see the highlights you post to the community feed. Unless you turn off footage sharing (Settings → Improve Detection), clips of the rallies the app finds are sent to us and watched by our team to train rally detection. They are never posted or shown to other users. See our Privacy Policy for details.",
     category: "Privacy & Content",
   },
   {

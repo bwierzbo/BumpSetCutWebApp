@@ -19,7 +19,7 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="text-sm text-foreground-muted mb-8">
-              Last Updated: October 4, 2026
+              Last Updated: November 28, 2026
             </p>
             <p className="text-foreground-muted leading-relaxed mb-6">
               BumpSetCut (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) is
@@ -70,11 +70,11 @@ export default function PrivacyPage() {
                 device&apos;s location.
               </li>
               <li>
-                <strong>Training Contributions (opt-in):</strong> If you turn on
-                data contribution, frames from rallies the detector struggled
-                with, along with what the app detected, are sent to us to
-                improve the detector. Off unless you turn it on; you can turn it
-                off at any time, and contributions are deleted with your account.
+                <strong>Footage for Training (on unless you turn it off):</strong>{" "}
+                Clips of the rallies the App finds in the videos you process,
+                with what the detector saw in them, are sent to us to improve
+                detection. Section 1.4 says exactly what is sent and how to
+                turn it off.
               </li>
             </ul>
 
@@ -123,6 +123,76 @@ export default function PrivacyPage() {
               </li>
             </ul>
 
+            <h3 className="text-xl font-semibold text-secondary mt-6 mb-3">
+              1.4 Footage Shared to Improve Rally Detection
+            </h3>
+            <p className="text-foreground-muted leading-relaxed mb-4">
+              <strong>
+                Footage sharing is on unless you turn it off.
+              </strong>{" "}
+              The first-run tutorial tells you this and lets you turn it off
+              there. You can turn it off or back on at any time in Settings
+              &rarr; Improve Detection &rarr; Contribute Training Clips.
+            </p>
+            <p className="text-foreground-muted leading-relaxed mb-4">
+              While it is on, after the App processes a video it sends us:
+            </p>
+            <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
+              <li>
+                Short video clips of the rallies it found, each with a couple
+                of seconds before and after. If it found no rallies, a few
+                short stretches of the video instead.
+              </li>
+              <li>
+                What the detector saw in those clips (where it found the ball
+                in each frame and how sure it was)
+              </li>
+              <li>
+                Corrections you make: a rally you remove, trim, or report as a
+                mistake, with the reason if you give one
+              </li>
+              <li>Your app version, iOS version, and device model</li>
+            </ul>
+            <p className="text-foreground-muted leading-relaxed mb-4">How this works:</p>
+            <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
+              <li>
+                Clips are sent on Wi-Fi only, never on cellular data, and only
+                while you are signed in to an account. They are tied to your
+                account.
+              </li>
+              <li>
+                We use them only to train and test the App&apos;s rally and
+                ball detection. People on our team watch the clips to label
+                them.
+              </li>
+              <li>
+                They are never posted, never shown to other users, never sold,
+                and never used for advertising. They are kept in private
+                storage with our backend provider (Supabase).
+              </li>
+              <li>
+                Clips show whoever is in your video. If the people you record
+                would not want that, turn sharing off.
+              </li>
+              <li>
+                Turning sharing off stops further clips and deletes any still
+                waiting on your device. It does not delete clips already sent.
+              </li>
+              <li>
+                Deleting your account deletes your clips and their records
+                from our servers. Clips we have already copied into a training
+                set are removed when you ask: email{" "}
+                <a
+                  href="mailto:privacy@bumpsetcut.com"
+                  className="text-primary hover:text-primary-dark underline"
+                >
+                  privacy@bumpsetcut.com
+                </a>
+                . A model that was already trained on a clip is not changed
+                by removing the clip.
+              </li>
+            </ul>
+
             {/* Section 2 */}
             <h2 className="text-2xl font-bold text-secondary mt-10 mb-4">
               2. How We Use Your Information
@@ -139,9 +209,12 @@ export default function PrivacyPage() {
                 Process videos to detect and extract volleyball rallies using
                 on-device machine learning (CoreML).{" "}
                 <strong>
-                  Video processing happens entirely on your device — your videos
-                  are never uploaded to our servers for AI analysis.
-                </strong>
+                  Rally detection runs entirely on your device — finding your
+                  rallies never needs your video to leave it.
+                </strong>{" "}
+                Separately, unless you turn footage sharing off, clips of the
+                rallies it found are sent to us afterward to improve detection
+                (section 1.4).
               </li>
               <li>Store and organize your video library</li>
               <li>
@@ -173,6 +246,10 @@ export default function PrivacyPage() {
               2.3 Service Improvement
             </h3>
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
+              <li>
+                Train and test rally and ball detection on the footage shared
+                with us (section 1.4)
+              </li>
               <li>
                 Analyze usage patterns to improve rally detection accuracy
               </li>
@@ -302,6 +379,10 @@ export default function PrivacyPage() {
                 30 days of account deletion
               </li>
               <li>
+                <strong>Footage Shared for Training:</strong> Kept until you
+                delete your account or ask us to delete it (section 1.4)
+              </li>
+              <li>
                 <strong>Legal Obligations:</strong> Some data may be retained
                 longer if required by law
               </li>
@@ -381,6 +462,9 @@ export default function PrivacyPage() {
             <ul className="list-disc pl-6 space-y-2 text-foreground-muted mb-6">
               <li>Block users to control who sees your content</li>
               <li>Make your profile private</li>
+              <li>
+                Turn footage sharing off (Settings &rarr; Improve Detection)
+              </li>
               <li>Opt out of analytics (via iOS Settings)</li>
               <li>Control notification preferences</li>
             </ul>
@@ -468,6 +552,12 @@ export default function PrivacyPage() {
               <li>
                 <strong>Legal Basis:</strong> We process data based on consent,
                 contract performance, and legitimate interests
+              </li>
+              <li>
+                <strong>Footage Shared for Training:</strong> We rely on our
+                legitimate interest in making rally detection better. You can
+                object at any time by turning sharing off, and you can ask us
+                to delete what was sent (section 1.4).
               </li>
               <li>
                 <strong>Data Portability:</strong> Export your data in a

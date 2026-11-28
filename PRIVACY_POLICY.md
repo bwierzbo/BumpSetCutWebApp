@@ -1,6 +1,6 @@
 # Privacy Policy for BumpSetCut
 
-**Last Updated:** February 18, 2026
+**Last Updated:** November 28, 2026
 
 BumpSetCut ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App").
 
@@ -16,6 +16,7 @@ When you use BumpSetCut, you may provide us with the following information:
 - **User-Generated Content:** Videos you upload, rally highlights you share, comments, captions, and other content you create
 - **Profile Information:** Bio, profile customization, and preferences
 - **Communication Data:** Messages sent through the app, support requests, and feedback
+- **Footage for Training (on unless you turn it off):** Clips of the rallies the App finds in the videos you process, with what the detector saw in them, are sent to us to improve detection. Section 1.4 says exactly what is sent and how to turn it off.
 
 ### 1.2 Automatically Collected Information
 
@@ -31,12 +32,32 @@ When you use the App, we automatically collect certain information:
 - **Apple Sign-In:** We receive your Apple ID authentication token, email (if you choose to share it), and name from Apple
 - **Supabase Backend:** Our backend service provider processes and stores your data securely
 
+### 1.4 Footage Shared to Improve Rally Detection
+
+**Footage sharing is on unless you turn it off.** The first-run tutorial tells you this and lets you turn it off there. You can turn it off or back on at any time in Settings → Improve Detection → Contribute Training Clips.
+
+While it is on, after the App processes a video it sends us:
+
+- Short video clips of the rallies it found, each with a couple of seconds before and after. If it found no rallies, a few short stretches of the video instead.
+- What the detector saw in those clips (where it found the ball in each frame and how sure it was)
+- Corrections you make: a rally you remove, trim, or report as a mistake, with the reason if you give one
+- Your app version, iOS version, and device model
+
+How this works:
+
+- Clips are sent on Wi-Fi only, never on cellular data, and only while you are signed in to an account. They are tied to your account.
+- We use them only to train and test the App's rally and ball detection. People on our team watch the clips to label them.
+- They are never posted, never shown to other users, never sold, and never used for advertising. They are kept in private storage with our backend provider (Supabase).
+- Clips show whoever is in your video. If the people you record would not want that, turn sharing off.
+- Turning sharing off stops further clips and deletes any still waiting on your device. It does not delete clips already sent.
+- Deleting your account deletes your clips and their records from our servers. Clips we have already copied into a training set are removed when you ask: email privacy@bumpsetcut.com. A model that was already trained on a clip is not changed by removing the clip.
+
 ## 2. How We Use Your Information
 
 We use the collected information for the following purposes:
 
 ### 2.1 Core Functionality
-- Process videos to detect and extract volleyball rallies using on-device machine learning (CoreML). **Video processing happens entirely on your device — your videos are never uploaded to our servers for AI analysis.**
+- Process videos to detect and extract volleyball rallies using on-device machine learning (CoreML). **Rally detection runs entirely on your device — finding your rallies never needs your video to leave it.** Separately, unless you turn footage sharing off, clips of the rallies it found are sent to us afterward to improve detection (section 1.4).
 - Store and organize your video library
 - Enable social features (sharing highlights, comments, likes, follows)
 - Provide personalized feeds based on your follows and preferences
@@ -47,6 +68,7 @@ We use the collected information for the following purposes:
 - Manage your subscription status (Free or Pro tier)
 
 ### 2.3 Service Improvement
+- Train and test rally and ball detection on the footage shared with us (section 1.4)
 - Analyze usage patterns to improve rally detection accuracy
 - Identify and fix bugs and performance issues
 - Develop new features based on user behavior
@@ -101,6 +123,7 @@ We retain your information for as long as necessary to provide our services:
 
 - **Active Accounts:** Data retained while your account is active
 - **Deleted Accounts:** Personal data deleted within 30 days of account deletion
+- **Footage Shared for Training:** Kept until you delete your account or ask us to delete it (section 1.4)
 - **Legal Obligations:** Some data may be retained longer if required by law
 - **Aggregated Data:** Anonymized usage statistics may be retained indefinitely
 
@@ -134,6 +157,7 @@ Depending on your location, you may have the following rights:
 ### 6.3 Control and Opt-Out
 - Block users to control who sees your content
 - Make your profile private
+- Turn footage sharing off (Settings → Improve Detection)
 - Opt out of analytics (via iOS Settings)
 - Control notification preferences
 
@@ -165,6 +189,7 @@ To exercise these rights, email privacy@bumpsetcut.com with "CCPA Request" in th
 If you are in the European Economic Area (EEA), you have additional rights under GDPR:
 
 - **Legal Basis:** We process data based on consent, contract performance, and legitimate interests
+- **Footage Shared for Training:** We rely on our legitimate interest in making rally detection better. You can object at any time by turning sharing off, and you can ask us to delete what was sent (section 1.4).
 - **Data Portability:** Export your data in a machine-readable format
 - **Right to Object:** Object to processing based on legitimate interests
 - **Supervisory Authority:** File a complaint with your local data protection authority
