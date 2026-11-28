@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
+  animate,
   motion,
   useMotionValue,
   useReducedMotion,
@@ -29,11 +30,23 @@ import { swipe } from "@/lib/content";
 type Action = "save" | "remove" | "favorite";
 type Clip = (typeof demoClips)[number];
 
-const exitFor: Record<Action, { x: number; y: number; rotate: number }> = {
-  save: { x: 420, y: 0, rotate: 14 },
-  remove: { x: -420, y: 0, rotate: -14 },
-  favorite: { x: 0, y: -640, rotate: 0 },
-};
+/** Where a decided card flies to, and how fast. */
+type Throw = { x: number; y: number; rotate: number; duration: number };
+
+/**
+ * Carry the card off screen in the direction it was sent. A flick keeps its
+ * own speed; a button press gets a steady default.
+ */
+function throwFor(action: Action, landscape: boolean, speed = 0, travelled = 0): Throw {
+  const far = landscape ? { x: 760, y: 420 } : { x: 460, y: 760 };
+  const distance = action === "favorite" ? far.y : far.x;
+  const duration = speed
+    ? Math.min(0.38, Math.max(0.16, (distance - travelled) / Math.max(speed, 900)))
+    : 0.34;
+  if (action === "favorite") return { x: 0, y: -far.y, rotate: 0, duration };
+  const sign = action === "save" ? 1 : -1;
+  return { x: sign * far.x, y: 0, rotate: sign * 14, duration };
+}
 
 const status: Record<Action, { label: string; className: string }> = {
   save: { label: "Saved", className: "text-[#15803D]" },
@@ -41,17 +54,24 @@ const status: Record<Action, { label: string; className: string }> = {
   favorite: { label: "Favorite", className: "text-primary-dark" },
 };
 
-/** The rally on top of the deck: drag it, and the direction decides its fate. */
+/**
+ * One rally in the deck. The top card is dragged and thrown; the card under it
+ * is already mounted with its video loaded, so it is simply uncovered.
+ */
 function RallyCard({
   clip,
+  isTop,
   playing,
   landscape,
+  depth,
   onDecide,
 }: {
   clip: Clip;
+  isTop: boolean;
   playing: boolean;
   landscape: boolean;
-  onDecide: (action: Action) => void;
+  depth: number;
+  onDecide: (action: Action, speed?: number, travelled?: number) => void;
 }) {
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -60,6 +80,9 @@ function RallyCard({
   const removeHint = useTransform(x, [-110, -30], [1, 0]);
   const favoriteHint = useTransform(y, [-110, -30], [1, 0]);
   const video = useRef<HTMLVideoElement>(null);
+  // A card that arrives already on top (after Undo) eases in; one that was
+  // waiting underneath is just revealed.
+  const [enteredOnTop] = useState(isTop);
 
   useEffect(() => {
     const el = video.current;
@@ -70,30 +93,40 @@ function RallyCard({
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     const { offset, velocity } = info;
-    if (offset.y < -90 && Math.abs(offset.y) > Math.abs(offset.x)) onDecide("favorite");
-    else if (offset.x > 90 || velocity.x > 500) onDecide("save");
-    else if (offset.x < -90 || velocity.x < -500) onDecide("remove");
+    const upward = offset.y < -90 && Math.abs(offset.y) > Math.abs(offset.x);
+    if (upward) onDecide("favorite", Math.abs(velocity.y), Math.abs(offset.y));
+    else if (offset.x > 90 || velocity.x > 500) onDecide("save", Math.abs(velocity.x), Math.abs(offset.x));
+    else if (offset.x < -90 || velocity.x < -500) onDecide("remove", Math.abs(velocity.x), Math.abs(offset.x));
+    else {
+      // Not far or fast enough: settle back where it started.
+      const spring = { type: "spring" as const, stiffness: 520, damping: 38 };
+      animate(x, 0, spring);
+      animate(y, 0, spring);
+    }
   };
 
   return (
     <motion.div
-      drag
-      dragSnapToOrigin
-      dragElastic={0.9}
-      dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+      drag={isTop}
+      dragMomentum={false}
       onDragEnd={onDragEnd}
-      style={{ x, y, rotate }}
-      initial={{ scale: 0.94, opacity: 0 }}
+      style={{ x, y, rotate, zIndex: depth }}
+      initial={enteredOnTop ? { scale: 0.94, opacity: 0 } : false}
       animate={{ scale: 1, opacity: 1 }}
       exit="exit"
       variants={{
-        exit: (action: Action) => ({
-          ...exitFor[action ?? "save"],
-          opacity: 0,
-          transition: { duration: 0.3, ease: "easeIn" },
+        exit: (thrown: Throw) => ({
+          x: thrown.x,
+          y: thrown.y,
+          rotate: thrown.rotate,
+          transition: { duration: thrown.duration, ease: "easeOut" },
         }),
       }}
-      className="absolute inset-0 flex cursor-grab touch-none items-center bg-black active:cursor-grabbing"
+      className={cn(
+        "absolute inset-0 flex touch-none items-center bg-black",
+        isTop && "cursor-grab active:cursor-grabbing"
+      )}
+      aria-hidden={!isTop}
     >
       <video
         ref={video}
@@ -102,7 +135,7 @@ function RallyCard({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="auto"
         className={cn(
           "pointer-events-none",
           landscape ? "mx-auto h-full w-auto" : "w-full"
@@ -132,7 +165,7 @@ function RallyCard({
 
 export default function SwipeDemo() {
   const [decisions, setDecisions] = useState<Action[]>([]);
-  const [lastAction, setLastAction] = useState<Action>("save");
+  const [lastThrow, setLastThrow] = useState<Throw>(() => throwFor("save", false));
   const [inView, setInView] = useState(false);
   const [landscape, setLandscape] = useState(false);
   const section = useRef<HTMLDivElement>(null);
@@ -152,9 +185,9 @@ export default function SwipeDemo() {
     return () => io.disconnect();
   }, []);
 
-  const decide = (action: Action) => {
+  const decide = (action: Action, speed?: number, travelled?: number) => {
     if (done) return;
-    setLastAction(action);
+    setLastThrow(throwFor(action, landscape, speed, travelled));
     setDecisions((prev) => [...prev, action]);
   };
   const undo = () => setDecisions((prev) => prev.slice(0, -1));
@@ -181,7 +214,7 @@ export default function SwipeDemo() {
             >
             <Phone landscape={landscape}>
               <div className="absolute inset-0 bg-black">
-                {done ? (
+                {done && (
                   <div className="flex h-full flex-col items-center justify-center gap-4 px-6 text-center text-white">
                     <p className="display-sm text-3xl">Review complete</p>
                     <p className="text-sm text-white/70" aria-live="polite">
@@ -197,24 +230,31 @@ export default function SwipeDemo() {
                       Sort them again
                     </button>
                   </div>
-                ) : (
-                  <AnimatePresence custom={lastAction} initial={false}>
-                    <RallyCard
-                      key={index}
-                      clip={demoClips[index]}
-                      playing={inView && !reduceMotion}
-                      landscape={landscape}
-                      onDecide={decide}
-                    />
-                  </AnimatePresence>
                 )}
+                {/* The current rally plus the one under it, so a swipe uncovers the next. */}
+                <AnimatePresence custom={lastThrow} initial={false}>
+                  {demoClips.slice(index, index + 2).map((clip, offset) => {
+                    const i = index + offset;
+                    return (
+                      <RallyCard
+                        key={i}
+                        clip={clip}
+                        isTop={offset === 0}
+                        playing={offset === 0 && inView && !reduceMotion}
+                        landscape={landscape}
+                        depth={demoClips.length - i}
+                        onDecide={decide}
+                      />
+                    );
+                  })}
+                </AnimatePresence>
 
                 {/* Chrome laid out like the app's rally viewer */}
                 {!done && (
                   <>
                     <p
                       className={cn(
-                        "timecode pointer-events-none absolute rounded-full border border-white/25 bg-black/50 px-3 py-1.5 text-sm text-white",
+                        "timecode pointer-events-none absolute z-10 rounded-full border border-white/25 bg-black/50 px-3 py-1.5 text-sm text-white",
                         landscape ? "left-[9%] top-[6%]" : "left-[6%] top-[5.5%]"
                       )}
                       aria-live="polite"
@@ -224,7 +264,7 @@ export default function SwipeDemo() {
                     </p>
                     <div
                       className={cn(
-                        "absolute inset-x-0 flex items-center justify-center gap-3",
+                        "absolute inset-x-0 z-10 flex items-center justify-center gap-3",
                         landscape ? "bottom-[5%]" : "bottom-[7%]"
                       )}
                     >
