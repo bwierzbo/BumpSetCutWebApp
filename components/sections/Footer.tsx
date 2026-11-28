@@ -31,7 +31,7 @@ function TikTokIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   return (
-    <footer className="bg-[#1A2332] text-white/80">
+    <footer className="bg-ink text-white/80">
       <Container>
         <div className="py-12 md:py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Company */}
@@ -73,7 +73,7 @@ export default function Footer() {
 
           {/* Product */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="text-sm font-semibold text-white mb-4">
               Product
             </h4>
             <ul className="space-y-2">
@@ -92,7 +92,7 @@ export default function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="text-sm font-semibold text-white mb-4">
               Resources
             </h4>
             <ul className="space-y-2">
@@ -111,7 +111,7 @@ export default function Footer() {
 
           {/* Support */}
           <div>
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider mb-4">
+            <h4 className="text-sm font-semibold text-white mb-4">
               Support
             </h4>
             <ul className="space-y-2">

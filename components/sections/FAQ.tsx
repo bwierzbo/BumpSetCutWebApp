@@ -1,90 +1,75 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Plus } from "lucide-react";
 import Section from "@/components/ui/Section";
 import Container from "@/components/ui/Container";
 import { faqItems } from "@/lib/content";
-import Link from "next/link";
 
 const displayedFaqs = faqItems.slice(0, 8);
 
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <Section id="faq">
+    <Section id="faq" className="bg-white">
       <Container>
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="text-3xl md:text-4xl font-bold text-[#1A2332] text-center mb-12"
-        >
-          Frequently Asked Questions
-        </motion.h2>
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+          <div>
+            <h2 className="display text-5xl sm:text-6xl">Questions</h2>
+            <p className="mt-4 max-w-sm text-foreground-muted">
+              The short answers. The{" "}
+              <Link href="/faq" className="font-semibold text-primary-dark underline underline-offset-4">
+                full FAQ
+              </Link>{" "}
+              covers billing, privacy and troubleshooting.
+            </p>
+          </div>
 
-        <div className="max-w-3xl mx-auto space-y-3">
-          {displayedFaqs.map((item, i) => {
-            const isOpen = openIndex === i;
-
-            return (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="rounded-xl border border-[#E5E7EB] bg-white overflow-hidden"
-              >
-                <button
-                  onClick={() => toggle(i)}
-                  className="w-full flex items-center justify-between gap-4 p-5 text-left cursor-pointer"
-                >
-                  <span className="font-semibold text-[#1A2332]">
-                    {item.question}
-                  </span>
-                  <motion.span
-                    animate={{ rotate: isOpen ? 180 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="shrink-0"
-                  >
-                    <ChevronDown className="w-5 h-5 text-[#6B7280]" />
-                  </motion.span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.25, ease: "easeInOut" }}
+          <div className="border-t border-border">
+            {displayedFaqs.map((item, i) => {
+              const isOpen = openIndex === i;
+              return (
+                <div key={item.question} className="border-b border-border">
+                  <h3>
+                    <button
+                      onClick={() => setOpenIndex(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${i}`}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left text-lg font-semibold"
                     >
-                      <div className="px-5 pb-5 text-sm text-[#6B7280] leading-relaxed">
-                        {item.answer}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
-        </div>
-
-        <div className="text-center mt-8">
-          <Link
-            href="/faq"
-            className="text-primary font-semibold hover:underline"
-          >
-            View all FAQs &rarr;
-          </Link>
+                      {item.question}
+                      <motion.span
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="shrink-0 text-foreground-muted"
+                      >
+                        <Plus className="h-5 w-5" aria-hidden="true" />
+                      </motion.span>
+                    </button>
+                  </h3>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        id={`faq-panel-${i}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <p className="max-w-[65ch] pb-6 leading-relaxed text-foreground-muted">
+                          {item.answer}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </Container>
     </Section>

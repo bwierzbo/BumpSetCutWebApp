@@ -2,58 +2,69 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
 import { navLinks, siteConfig } from "@/lib/content";
 
-export default function Header() {
+/**
+ * `overDark`: the page opens on a dark section (the home hero), so the bar
+ * starts transparent with light text. Elsewhere it is always the solid bar.
+ */
+export default function Header({ overDark = false }: { overDark?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    if (mobileOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
 
-  const handleLinkClick = () => setMobileOpen(false);
+  const solid = scrolled || mobileOpen || !overDark;
+  // Section links only resolve on the home page.
+  const resolve = (href: string) =>
+    href.startsWith("#") && !overDark ? `/${href}` : href;
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-white/90 backdrop-blur-md shadow-sm"
-          : "bg-transparent"
-      }`}
+      className={cn(
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        !solid && "bg-transparent text-white",
+        solid && overDark && !mobileOpen && "bg-ink/80 text-white backdrop-blur-md",
+        solid && (!overDark || mobileOpen) &&
+          "bg-white/90 text-foreground shadow-[0_1px_0_rgba(0,0,0,0.06)] backdrop-blur-md"
+      )}
     >
       <Container>
-        <nav className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#" className="text-xl md:text-2xl font-bold text-primary">
-            {siteConfig.name}
-          </a>
+        <nav className="flex h-16 items-center justify-between" aria-label="Main">
+          <Link href="/" className="flex items-center gap-2.5">
+            <Image
+              src="/icon.png"
+              alt=""
+              width={32}
+              height={32}
+              className="rounded-lg"
+            />
+            <span className="display-sm text-xl">{siteConfig.name}</span>
+          </Link>
 
-          {/* Desktop nav */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden items-center gap-8 md:flex">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
-                  href={link.href}
-                  className={`text-sm font-medium transition-colors duration-200 hover:text-primary ${
-                    scrolled ? "text-foreground" : "text-white"
-                  }`}
+                  href={resolve(link.href)}
+                  className="text-sm font-medium opacity-80 transition-opacity hover:opacity-100"
                 >
                   {link.label}
                 </a>
@@ -61,7 +72,6 @@ export default function Header() {
             ))}
           </ul>
 
-          {/* Desktop CTA */}
           <div className="hidden md:block">
             <Button
               variant="primary"
@@ -73,55 +83,44 @@ export default function Header() {
             </Button>
           </div>
 
-          {/* Mobile hamburger */}
           <button
-            className="md:hidden p-2 -mr-2"
+            className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
-            {mobileOpen ? (
-              <X className={`w-6 h-6 ${scrolled ? "text-foreground" : "text-white"}`} />
-            ) : (
-              <Menu className={`w-6 h-6 ${scrolled ? "text-foreground" : "text-white"}`} />
-            )}
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </nav>
       </Container>
 
-      {/* Mobile overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 top-16 bg-white z-40 md:hidden"
-          >
-            <div className="flex flex-col items-center justify-center gap-8 pt-16">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={handleLinkClick}
-                  className="text-lg font-medium text-foreground hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
+      {mobileOpen && (
+        <div className="fixed inset-x-0 bottom-0 top-16 z-40 bg-white md:hidden">
+          <div className="flex flex-col gap-1 px-4 pt-6">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={resolve(link.href)}
+                onClick={() => setMobileOpen(false)}
+                className="display-sm border-b border-border py-4 text-3xl text-foreground"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="pt-6">
               <Button
                 variant="primary"
-                size="md"
+                size="lg"
                 href={siteConfig.appStoreUrl}
                 comingSoon={siteConfig.appStoreComingSoon}
-                onClick={handleLinkClick}
+                className="w-full"
               >
                 Download
               </Button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

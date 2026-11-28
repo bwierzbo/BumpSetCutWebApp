@@ -1,24 +1,26 @@
 @import "tailwindcss";
 
 :root {
-  /* Primary brand — Blue (matches app icon + ColorTokens.swift) */
+  /* Brand: matches the app's DesignTokens.swift */
   --color-primary: #3B82F6;
   --color-primary-dark: #2563EB;
   --color-primary-light: #60A5FA;
-  /* Dark navy for hero/CTA/footer sections */
   --color-secondary: #1A2332;
   --color-secondary-light: #243044;
-  /* Accent — Teal */
   --color-accent: #14B8A6;
   --color-accent-dark: #0D9488;
-  /* Warm accent — Orange, badge/highlight use only (demoted per app design system) */
   --color-warm: #FF6B35;
   --color-warm-dark: #E55A28;
-  --color-background: #F8F9FA;
+  --color-background: #F8F8FA;
   --color-background-white: #FFFFFF;
-  --color-foreground: #1A2332;
-  --color-foreground-muted: #6B7280;
-  --color-border: #E5E7EB;
+  --color-foreground: #1A1A1C;
+  --color-foreground-muted: #5F6570;
+  --color-border: #E4E5EA;
+  /* Media surface: video is always a dark context in the app */
+  --color-ink: #0D0D0E;
+  --color-ink-raised: #1A1A1C;
+  --color-on-ink: #F1EFEF;
+  --color-on-ink-muted: #A1A1AA;
 }
 
 @theme inline {
@@ -36,12 +38,11 @@
   --color-foreground: var(--color-foreground);
   --color-foreground-muted: var(--color-foreground-muted);
   --color-border: var(--color-border);
-  --font-sans: "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
-}
-
-html {
-  scroll-behavior: smooth;
+  --color-ink: var(--color-ink);
+  --color-ink-raised: var(--color-ink-raised);
+  --color-on-ink: var(--color-on-ink);
+  --color-on-ink-muted: var(--color-on-ink-muted);
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
 }
 
 body {
@@ -50,4 +51,62 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* One family, two widths: condensed for display, normal for reading. */
+.display {
+  font-stretch: 68%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.display-sm {
+  font-stretch: 75%;
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+.timecode {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 75%;
+  font-weight: 700;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Dead time on the game tape: hatched, never a flat fill. */
+.tape-dead {
+  background-color: #1f1f22;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 5px,
+    rgba(255, 255, 255, 0.07) 5px 6px
+  );
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

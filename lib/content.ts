@@ -19,6 +19,81 @@ export const siteConfig = {
   },
 };
 
+export const hero = {
+  headline: ["All the volleyball.", "None of the standing around."],
+  body: "BumpSetCut finds every rally in your game video, cuts the dead time between them, and hands you the rallies one at a time to keep or toss.",
+  videoLabel:
+    "Screen recording of BumpSetCut finishing a video, then swiping through its rallies",
+};
+
+// The scroll story. These are a real sequence, shown in order.
+export const story = {
+  beats: [
+    {
+      title: "Start with the whole game",
+      body: "Upload a game from your camera roll. Serves, rallies, shanked balls, the walk back to the line: all 1:51 of it.",
+    },
+    {
+      title: "It finds every rally",
+      body: "BumpSetCut follows the ball through the video, on your phone, and marks where each rally starts and ends.",
+    },
+    {
+      title: "The dead time gets cut",
+      body: "Everything between rallies comes out. In this game that was 41 seconds, more than a third of the video.",
+    },
+    {
+      title: "Swipe to sort the rallies",
+      body: "Each rally is its own clip. Swipe right to keep it, left to toss it, up to favorite it.",
+    },
+  ],
+};
+
+export const swipe = {
+  headline: "Go on, swipe it",
+  body: "This is how you review a game in BumpSetCut. Drag the rally right to save it, left to remove it, or up to favorite it. The buttons do the same thing.",
+  gestures: [
+    { key: "save", label: "Right to save" },
+    { key: "remove", label: "Left to remove" },
+    { key: "favorite", label: "Up to favorite" },
+  ],
+  note: "These are the five rallies BumpSetCut found in the game above, cut at the timestamps it chose.",
+};
+
+export const afterCut = {
+  headline: "Then do something with them",
+  items: [
+    {
+      title: "Trim and reframe",
+      body: "Hold on a rally to trim its start and end, zoom in on the play, or straighten a crooked camera.",
+      image: "/app/trim.jpg",
+      alt: "The trim editor with a filmstrip, zoom and angle controls",
+    },
+    {
+      title: "Fix what it missed",
+      body: "Open the timeline of the full video to add a rally, or move where one starts and ends.",
+      image: "/app/timeline.jpg",
+      alt: "The Edit Rallies timeline showing rally blocks along the full video",
+    },
+    {
+      title: "Keep your favorites together",
+      body: "Rallies you favorite land in one place, across every game you process.",
+      image: "/app/favorites.jpg",
+      alt: "The Favorite Rallies screen",
+    },
+    {
+      title: "Export one rally or all of them",
+      body: "Save each rally as its own video, or stitch the ones you kept into a single cut.",
+      image: "/app/export.jpg",
+      alt: "The export options: individual videos or one combined video",
+    },
+  ],
+};
+
+export const closing = {
+  headline: "Film the game. Keep the rallies.",
+  body: "BumpSetCut is coming to iPhone. Rally detection runs on your phone, and the free plan covers three videos a week.",
+};
+
 export const features = [
   {
     icon: "Target" as const,
@@ -34,11 +109,11 @@ export const features = [
   },
   {
     icon: "Smartphone" as const,
-    title: "Swipe Through Your Best Moments",
+    title: "Swipe to Sort Your Rallies",
     description:
-      "Review your rallies with a smooth, vertical swipe interface. Like TikTok, but for volleyball highlights. Perfect for quick review sessions after practice or games.",
+      "Review a game one rally at a time. Swipe right to save a rally, left to remove it, and up to favorite it. Perfect for quick review sessions after practice or games.",
     details: [
-      "Vertical swipe navigation",
+      "Swipe right to save, left to remove, up to favorite",
       "Landscape and portrait support",
       "Slow-motion playback controls",
       "Frame-by-frame scrubbing",
@@ -114,7 +189,7 @@ export const howItWorks = [
     icon: "Clapperboard" as const,
     title: "Review & Share",
     description:
-      "Swipe through extracted rallies in seconds. Export your favorites to camera roll or share directly to the community feed.",
+      "Swipe to sort the extracted rallies in seconds. Export the ones you kept to camera roll or share directly to the community feed.",
   },
 ];
 
@@ -129,7 +204,7 @@ export const pricing = {
       "Videos up to 500MB",
       "WiFi-only uploads",
       "AI rally detection",
-      "TikTok-style viewer",
+      "Swipe-to-sort rally review",
       "Export with watermark",
       "Community sharing",
       "Custom folders",
@@ -148,7 +223,7 @@ export const pricing = {
       "Cellular uploads",
       "No watermarks",
       "AI rally detection",
-      "TikTok-style viewer",
+      "Swipe-to-sort rally review",
       "Export to camera roll",
       "Community sharing",
       "Custom folders",
@@ -315,10 +390,10 @@ export const navLinks = [
 
 export const footerLinks = {
   product: [
-    { label: "Features", href: "#features" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "Download", href: "#pricing" },
+    { label: "Features", href: "/#features" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "How It Works", href: "/#how-it-works" },
+    { label: "Download", href: "/#pricing" },
   ],
   resources: [
     { label: "FAQ", href: "/faq" },
