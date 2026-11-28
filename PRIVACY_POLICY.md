@@ -34,7 +34,7 @@ When you use the App, we automatically collect certain information:
 
 ### 1.4 Footage Shared to Improve Rally Detection
 
-**Footage sharing is on unless you turn it off.** The first-run tutorial tells you this and lets you turn it off there. You can turn it off or back on at any time in Settings → Improve Detection → Contribute Training Clips.
+**Footage sharing is on unless you turn it off. In the European Economic Area and the United Kingdom it is off until you say yes.** The first-run tutorial tells you this and lets you choose there. You can turn it off or back on at any time in Settings → Improve Detection → Contribute Training Clips.
 
 While it is on, after the App processes a video it sends us:
 
@@ -189,7 +189,7 @@ To exercise these rights, email privacy@bumpsetcut.com with "CCPA Request" in th
 If you are in the European Economic Area (EEA), you have additional rights under GDPR:
 
 - **Legal Basis:** We process data based on consent, contract performance, and legitimate interests
-- **Footage Shared for Training:** We rely on our legitimate interest in making rally detection better. You can object at any time by turning sharing off, and you can ask us to delete what was sent (section 1.4).
+- **Footage Shared for Training:** In the EEA and the United Kingdom the App asks first, and nothing is shared unless you say yes. You can withdraw that at any time by turning sharing off, and you can ask us to delete what was sent (section 1.4).
 - **Data Portability:** Export your data in a machine-readable format
 - **Right to Object:** Object to processing based on legitimate interests
 - **Supervisory Authority:** File a complaint with your local data protection authority

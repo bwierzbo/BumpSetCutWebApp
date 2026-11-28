@@ -99,7 +99,7 @@ You retain ownership of videos and content you upload ("Your Content"). By uploa
 - Enable social features (sharing, comments, likes)
 - Improve rally detection, including training our detection models on the clips shared with us (see the Privacy Policy, section 1.4)
 
-This license ends when you delete Your Content or your account.
+This license ends when you delete Your Content or your account. Deleting your account removes your content from our servers, including any clips shared for training; clips already added to a training set are removed if you ask (privacy@bumpsetcut.com).
 
 ### 5.2 Content Restrictions
 
