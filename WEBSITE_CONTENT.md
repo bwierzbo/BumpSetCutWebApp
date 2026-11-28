@@ -230,7 +230,7 @@ Yes! Video processing happens entirely on your device using CoreML. No internet 
 Processing time depends on video length and device. Typically, a 30-minute video processes in 5-10 minutes on an iPhone 14 or newer. Pro users get priority processing.
 
 #### Where are my videos stored?
-All videos are stored locally on your device. Processed rallies can be exported to your camera roll. If you share highlights to the community, they're hosted securely on Supabase cloud storage.
+Your videos are stored on your device. Processed rallies can be exported to your camera roll. If you share highlights to the community, they're hosted securely on Supabase cloud storage. Unless you turn footage sharing off, short clips of the rallies the app finds are also sent to us over Wi-Fi to improve detection.
 
 #### Does it drain my battery?
 Video processing is CPU-intensive and will use battery. We recommend processing videos while charging. Once processed, viewing rallies uses minimal battery.
@@ -252,7 +252,7 @@ Not yet, but we're working on team plans. Contact us at support@bumpsetcut.com i
 ### Privacy & Content
 
 #### Who can see my videos?
-Videos you process stay private on your device unless you choose to share highlights to the community feed. You control what gets shared.
+Other users only see the highlights you post to the community feed. Unless you turn off footage sharing (Settings → Improve Detection), clips of the rallies the app finds are sent to us and watched by our team to train rally detection. They are never posted or shown to other users. See our Privacy Policy for details.
 
 #### Can I delete my account?
 Yes. Go to Settings → Account → Delete Account. This removes all your data from our servers. Locally stored videos remain on your device until you delete the app.
